@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getPrivacyContent } from "@/lib/privacy-content";
-import RichText from "@/components/RichText";
 
 export const dynamic = "force-static";
 export const revalidate = 86400; // admin saves purge instantly; this is only a daily safety refresh
@@ -16,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PrivacyPolicyPage() {
-  const { hero, effectiveDate, intro, sections } = await getPrivacyContent();
+  const { hero, effectiveDate, intro, policy } = await getPrivacyContent();
 
   return (
     <div className="bg-white">
@@ -32,19 +31,10 @@ export default async function PrivacyPolicyPage() {
 
         {intro && <p className="mt-8 leading-relaxed text-miami-gray">{intro}</p>}
 
-        <div className="mt-8 flex flex-col gap-8">
-          {sections.map((section, i) => (
-            <div key={i}>
-              <h2 className="font-display text-lg font-bold text-miami-navy">
-                {i + 1}. {section.title}
-              </h2>
-              <RichText
-                text={section.body}
-                className="mt-2 flex flex-col gap-3 text-sm leading-relaxed text-miami-gray"
-              />
-            </div>
-          ))}
-        </div>
+        <div
+          className="prose prose-neutral mt-8 max-w-none prose-headings:font-display prose-headings:text-miami-navy prose-a:text-miami-navy prose-a:underline prose-strong:text-miami-navy"
+          dangerouslySetInnerHTML={{ __html: policy }}
+        />
       </section>
     </div>
   );

@@ -2,11 +2,16 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Checkbox, Field, Repeater, Section, setPath } from "./FormFields";
+import { Checkbox, Field, Section, setPath } from "./FormFields";
+import RichTextEditor from "./RichTextEditor";
 import type { PrivacyContent } from "@/lib/privacy-content";
 
 export interface PrivacyContentFormProps {
   initialContent: PrivacyContent;
+}
+
+function isContentEmpty(html: unknown) {
+  return !String(html || "").replace(/<[^>]*>/g, "").trim();
 }
 
 export default function PrivacyContentForm({ initialContent }: PrivacyContentFormProps) {
@@ -14,6 +19,7 @@ export default function PrivacyContentForm({ initialContent }: PrivacyContentFor
   const [content, setContent] = useState<PrivacyContent>(initialContent);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
   function update(path: (string | number)[], value: unknown) {
     setContent((prev) => setPath(prev, path, value));
@@ -21,8 +27,15 @@ export default function PrivacyContentForm({ initialContent }: PrivacyContentFor
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSaving(true);
+    setError("");
     setMessage("");
+
+    if (isContentEmpty(content.policy)) {
+      setError("Policy content can't be empty.");
+      return;
+    }
+
+    setSaving(true);
 
     try {
       const res = await fetch("/api/admin/privacy", {
@@ -32,13 +45,13 @@ export default function PrivacyContentForm({ initialContent }: PrivacyContentFor
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setMessage(data.error || "Failed to save changes.");
+        setError(data.error || "Failed to save changes.");
         return;
       }
       setMessage("Saved! The Privacy Policy page is now updated.");
       router.refresh();
     } catch {
-      setMessage("Something went wrong. Please try again.");
+      setError("Something went wrong. Please try again.");
     } finally {
       setSaving(false);
     }
@@ -47,8 +60,8 @@ export default function PrivacyContentForm({ initialContent }: PrivacyContentFor
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="sticky top-0 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-miami-pearl/95 backdrop-blur border-b border-miami-mist flex items-center justify-between">
-        <span className="text-xs text-miami-navy/50">
-          {message || "Edit any section below, then save."}
+        <span className={`text-xs ${error ? "text-red-600" : "text-miami-navy/50"}`}>
+          {error || message || "Edit any section below, then save."}
         </span>
         <button
           type="submit"
@@ -100,21 +113,26 @@ export default function PrivacyContentForm({ initialContent }: PrivacyContentFor
         />
       </Section>
 
-      <Section
-        title="Policy Sections"
-        description="Each item becomes a numbered section. In the Body field: leave a blank line between paragraphs, use **text** for bold, and start consecutive lines with '- ' to make a bullet list."
-        defaultOpen
-      >
-        <Repeater
-          items={content.sections}
-          onChange={(v) => update(["sections"], v)}
-          fields={[
-            { key: "title", label: "Section Title" },
-            { key: "body", label: "Body", textarea: true },
-          ]}
-          addLabel="+ Add Section"
+      {/* Not wrapped in <Section>: Section (FormFields.tsx) renders a
+          <details> with overflow-hidden for its collapse animation, and an
+          overflow-hidden ancestor silently breaks position: sticky on
+          anything inside it -- which is exactly why the toolbar wouldn't
+          stick here even though it's the same RichTextEditor the (non-
+          collapsible) Blog form uses successfully. Plain always-open block
+          instead, styled to match the Section cards around it. */}
+      <div className="rounded-2xl border border-miami-mist bg-white px-5 py-5 flex flex-col gap-4">
+        <div>
+          <h2 className="font-display text-base font-bold text-miami-navy">Policy</h2>
+          <p className="mt-0.5 text-xs text-miami-navy/50">
+            The full body of the policy — use headings to break it into sections, same editor as blog posts.
+          </p>
+        </div>
+        <RichTextEditor
+          value={content.policy}
+          onChange={(html) => update(["policy"], html)}
+          uploadType="privacy"
         />
-      </Section>
+      </div>
     </form>
   );
 }

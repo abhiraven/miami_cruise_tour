@@ -3,10 +3,15 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Checkbox, Field, Repeater, Section, setPath } from "./FormFields";
+import RichTextEditor from "./RichTextEditor";
 import type { AboutContent } from "@/lib/about-content";
 
 export interface AboutContentFormProps {
   initialContent: AboutContent;
+}
+
+function isContentEmpty(html: unknown) {
+  return !String(html || "").replace(/<[^>]*>/g, "").trim();
 }
 
 export default function AboutContentForm({ initialContent }: AboutContentFormProps) {
@@ -14,6 +19,7 @@ export default function AboutContentForm({ initialContent }: AboutContentFormPro
   const [content, setContent] = useState<AboutContent>(initialContent);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
   function update(path: (string | number)[], value: unknown) {
     setContent((prev) => setPath(prev, path, value));
@@ -21,8 +27,15 @@ export default function AboutContentForm({ initialContent }: AboutContentFormPro
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSaving(true);
+    setError("");
     setMessage("");
+
+    if (isContentEmpty(content.story)) {
+      setError("Story content can't be empty.");
+      return;
+    }
+
+    setSaving(true);
 
     try {
       const res = await fetch("/api/admin/about", {
@@ -32,13 +45,13 @@ export default function AboutContentForm({ initialContent }: AboutContentFormPro
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setMessage(data.error || "Failed to save changes.");
+        setError(data.error || "Failed to save changes.");
         return;
       }
       setMessage("Saved! The About page is now updated.");
       router.refresh();
     } catch {
-      setMessage("Something went wrong. Please try again.");
+      setError("Something went wrong. Please try again.");
     } finally {
       setSaving(false);
     }
@@ -47,8 +60,8 @@ export default function AboutContentForm({ initialContent }: AboutContentFormPro
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="sticky top-0 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-miami-pearl/95 backdrop-blur border-b border-miami-mist flex items-center justify-between">
-        <span className="text-xs text-miami-navy/50">
-          {message || "Edit any section below, then save."}
+        <span className={`text-xs ${error ? "text-red-600" : "text-miami-navy/50"}`}>
+          {error || message || "Edit any section below, then save."}
         </span>
         <button
           type="submit"
@@ -100,17 +113,26 @@ export default function AboutContentForm({ initialContent }: AboutContentFormPro
         />
       </Section>
 
-      <Section title="Sections" description="The written story sections" defaultOpen>
-        <Repeater
-          items={content.sections}
-          onChange={(v) => update(["sections"], v)}
-          fields={[
-            { key: "title", label: "Section Title" },
-            { key: "body", label: "Body", textarea: true },
-          ]}
-          addLabel="+ Add Section"
+      {/* Not wrapped in <Section>: Section (FormFields.tsx) renders a
+          <details> with overflow-hidden for its collapse animation, and an
+          overflow-hidden ancestor silently breaks position: sticky on
+          anything inside it -- which is why the toolbar wouldn't stick if
+          this were nested the same way the old "Sections" repeater was.
+          Plain always-open block instead, styled to match the Section
+          cards around it (same pattern as the Privacy Policy editor). */}
+      <div className="rounded-2xl border border-miami-mist bg-white px-5 py-5 flex flex-col gap-4">
+        <div>
+          <h2 className="font-display text-base font-bold text-miami-navy">Story</h2>
+          <p className="mt-0.5 text-xs text-miami-navy/50">
+            The written story on the About page — use headings to break it into sections, same editor as blog posts.
+          </p>
+        </div>
+        <RichTextEditor
+          value={content.story}
+          onChange={(html) => update(["story"], html)}
+          uploadType="about"
         />
-      </Section>
+      </div>
     </form>
   );
 }

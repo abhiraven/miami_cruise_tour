@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const { hero, images, sections } = await getAboutContent();
+  const { hero, images, story } = await getAboutContent();
 
   return (
     <div className="bg-white">
@@ -43,14 +43,10 @@ export default async function AboutPage() {
             ))}
         </div>
 
-        <div className="mt-10 max-w-4xl flex flex-col gap-8">
-          {sections.map((section, i) => (
-            <div key={i}>
-              <h3 className="font-display text-xl font-bold text-miami-navy">{section.title}</h3>
-              <p className="mt-2 text-miami-gray leading-relaxed">{section.body}</p>
-            </div>
-          ))}
-        </div>
+        <div
+          className="prose prose-neutral mt-10 max-w-4xl prose-headings:font-display prose-headings:text-miami-navy prose-a:text-miami-navy prose-a:underline prose-strong:text-miami-navy"
+          dangerouslySetInnerHTML={{ __html: story }}
+        />
       </section>
     </div>
   );
