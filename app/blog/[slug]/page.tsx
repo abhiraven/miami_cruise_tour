@@ -119,7 +119,9 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                 year: "numeric",
                 month: "long",
                 day: "numeric",
-              })}
+              })} {post.updated_at && new Date(post.updated_at).getTime() - new Date(post.created_at).getTime() > 86400000
+              ? ` · Updated ${new Date(post.updated_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}`
+              : null}
             </div>
 
             <div className="prose prose-neutral max-w-none prose-headings:font-display prose-headings:text-miami-navy prose-a:text-miami-navy prose-a:underline prose-strong:text-miami-navy mt-8" dangerouslySetInnerHTML={{ __html: bodyStart }} />

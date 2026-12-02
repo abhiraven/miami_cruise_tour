@@ -25,7 +25,7 @@ async function getLatestPosts(): Promise<Post[]> {
     await ensureSchema();
     const rows = await sql`
       SELECT title, slug, excerpt, cover_color, cover_image, cover_image_alt, created_at
-      FROM posts WHERE published = 1 ORDER BY created_at DESC LIMIT 3
+      FROM posts WHERE published = 1 ORDER BY created_at DESC LIMIT 6
     `;
     return rows as unknown as Post[];
   } catch (err) {
@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: seo.title,
     description: seo.description,
     ...buildSocialMeta({ title: seo.title, description: seo.description, path: "/" }),
-    alternates: pageAlternates("/"),
+    alternates: { ...pageAlternates("/"), languages: { en: "/", es: "/es", "x-default": "/" } },
     robots: seo.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
