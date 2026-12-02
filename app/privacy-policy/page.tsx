@@ -27,7 +27,7 @@ export default async function PrivacyPolicyPage() {
         <h1 className="mt-4 font-display text-4xl font-bold text-miami-navy">{hero.title}</h1>
         <p className="mt-2 text-miami-gray">{hero.subtitle}</p>
         {effectiveDate && (
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-miami-gray/70">
+          <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-miami-gray">
             Effective Date: {effectiveDate}
           </p>
         )}

@@ -38,7 +38,7 @@ export default function Newsletter() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-full border border-miami-mist bg-white px-4 py-2.5 text-sm text-miami-onyx placeholder:text-miami-gray/60 focus:outline-none focus:ring-2 focus:ring-miami-gold/50"
+            className="w-full rounded-full border border-miami-mist bg-white px-4 py-2.5 text-sm text-miami-onyx placeholder:text-miami-gray focus:outline-none focus:ring-2 focus:ring-miami-gold/50"
           />
           <button type="submit" className="btn btn-gold w-full py-2.5 text-sm">
             Subscribe

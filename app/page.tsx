@@ -384,7 +384,7 @@ export default async function HomePage() {
             </div>
           ))}
         </div>
-        <p className="mt-5 text-xs text-miami-gray/80">{highlights.footnote}</p>
+        <p className="mt-5 text-xs text-miami-gray">{highlights.footnote}</p>
       </section>
 
       {/* SCHEDULE */}
