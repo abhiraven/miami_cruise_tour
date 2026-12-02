@@ -48,7 +48,8 @@ const SITE_SCHEMA = [
 // env var configured in every deploy environment.
 // Placeholder until a real Miami Cruise & Boat Tour GA4 property ID is
 // provided -- do not reuse another site's measurement ID here.
-const GA_MEASUREMENT_ID: string = ""; // set to the site's real "G-..." ID to enable analytics + consent banner
+// Google Tag Manager container for this site. Analytics tags are configured inside GTM.
+const GTM_ID = "GTM-P7QMKBC8";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // A transient DB hiccup here shouldn't take the whole site down with it —
@@ -67,27 +68,33 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={outfit.variable}>
       <body className="font-sans antialiased">
         <JsonLd data={SITE_SCHEMA} />
-        {GA_MEASUREMENT_ID && (
-          <>
-            <Script id="consent-default" strategy="beforeInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
-                var c = null; try { c = localStorage.getItem('analytics-consent'); } catch (e) {}
-                window.gtag('consent', 'default', { analytics_storage: c === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
-              `}
-            </Script>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
-            <Script id="gtag-init" strategy="afterInteractive">
-              {`
-                window.gtag('js', new Date());
-                window.gtag('config', '${GA_MEASUREMENT_ID}');
-              `}
-            </Script>
-          </>
-        )}
+        {/* Consent default runs first and remembers the visitor's earlier choice;
+            GTM tags respect it (consent mode). The banner updates it on Allow/Decline. */}
+        <Script id="consent-default" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+            var c = null; try { c = localStorage.getItem('analytics-consent'); } catch (e) {}
+            window.gtag('consent', 'default', { analytics_storage: c === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+            window.gtag('js', new Date());
+          `}
+        </Script>
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          `}
+        </Script>
+        <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <SiteChrome chrome={chrome}>{children}</SiteChrome>
-        {GA_MEASUREMENT_ID && <ConsentBanner />}
+        <ConsentBanner />
       </body>
     </html>
   );
