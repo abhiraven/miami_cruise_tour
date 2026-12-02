@@ -9,6 +9,7 @@ import { getHomeContent } from "@/lib/home-content";
 import { getPostCoverImage } from "@/lib/images";
 import type { Post } from "@/lib/posts";
 import Icon from "@/components/Icon";
+import BlogExplorer from "@/components/BlogExplorer";
 
 export const dynamic = "force-static";
 export const revalidate = 86400; // admin saves purge instantly; this is only a daily safety refresh
@@ -151,6 +152,7 @@ export default async function BlogPage() {
                 </div>
               )}
 
+              <BlogExplorer posts={posts} />
             </div>
           )}
 
