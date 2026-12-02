@@ -6,6 +6,11 @@ import { sql, ensureSchema } from "@/lib/db";
 import { sanitizePostContent } from "@/lib/sanitize-post-content";
 import { getPostCoverImage } from "@/lib/images";
 import type { Post } from "@/lib/posts";
+import JsonLd from "@/components/JsonLd";
+import BlogBookCta from "@/components/BlogBookCta";
+import { getHomeContent } from "@/lib/home-content";
+import { markAffiliateLinks } from "@/lib/post-content";
+import { buildSocialMeta, pageAlternates, breadcrumbJsonLd, stripHtml, SITE_URL, SITE_NAME } from "@/lib/seo";
 
 export const dynamic = "force-static";
 export const revalidate = 86400; // admin saves purge instantly; this is only a daily safety refresh
@@ -45,8 +50,14 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title,
     description,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { title, description, images: [getPostCoverImage(post)] },
+    ...buildSocialMeta({
+      title,
+      description,
+      path: `/blog/${post.slug}`,
+      type: "article",
+      image: post.cover_image ? { url: post.cover_image, alt: post.cover_image_alt || post.title } : undefined,
+    }),
+    alternates: pageAlternates(`/blog/${post.slug}`),
     robots: post.noindex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
@@ -57,9 +68,29 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
     getRelatedPosts(params.slug),
   ]);
   if (!post) notFound();
+  const { packages } = await getHomeContent();
+  const url = `${SITE_URL}/blog/${post.slug}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.meta_description || post.excerpt || stripHtml(post.content).slice(0, 160),
+    mainEntityOfPage: url,
+    image: [post.cover_image || getPostCoverImage(post)],
+    datePublished: new Date(post.created_at).toISOString(),
+    dateModified: new Date(post.updated_at || post.created_at).toISOString(),
+    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/og-default.jpg` } },
+  };
+  const bodyHtml = markAffiliateLinks(sanitizePostContent(post.content));
+  const h2s = Array.from(bodyHtml.matchAll(/<h2[\s>]/gi));
+  const cut = h2s.length >= 2 ? h2s[1].index ?? -1 : -1;
+  const bodyStart = cut > 0 ? bodyHtml.slice(0, cut) : bodyHtml;
+  const bodyRest = cut > 0 ? bodyHtml.slice(cut) : "";
 
   return (
     <div className="bg-white">
+      <JsonLd data={[articleSchema, breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])]} />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <Link href="/blog" className="text-sm font-semibold text-miami-navy hover:text-miami-gold">
           ← Back to all articles
@@ -83,6 +114,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             </div>
             <h1 className="mt-2 font-display text-3xl font-bold text-miami-navy sm:text-4xl">{post.title}</h1>
             <div className="mt-2 text-sm text-miami-gray">
+              By {SITE_NAME} team · Independent booking guide ·{" "}
               {new Date(post.created_at).toLocaleDateString("en-US", {
                 year: "numeric",
                 month: "long",
@@ -90,13 +122,13 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
               })}
             </div>
 
-            <div
-              className="prose prose-neutral mt-8 max-w-none prose-headings:font-display prose-headings:text-miami-navy prose-a:text-miami-navy prose-a:underline prose-strong:text-miami-navy"
-              dangerouslySetInnerHTML={{ __html: sanitizePostContent(post.content) }}
-            />
+            <div className="prose prose-neutral max-w-none prose-headings:font-display prose-headings:text-miami-navy prose-a:text-miami-navy prose-a:underline prose-strong:text-miami-navy mt-8" dangerouslySetInnerHTML={{ __html: bodyStart }} />
+            {bodyRest && <BlogBookCta tours={packages} placement="blog-inline" />}
+            {bodyRest && <div className="prose prose-neutral max-w-none prose-headings:font-display prose-headings:text-miami-navy prose-a:text-miami-navy prose-a:underline prose-strong:text-miami-navy" dangerouslySetInnerHTML={{ __html: bodyRest }} />}
+            <BlogBookCta tours={packages} placement="blog-end" title="Ready to book? Compare current options" />
 
             <div className="mt-12 rounded-2xl bg-miami-navy p-8 text-center text-white">
-              <h2 className="font-display text-xl font-bold">Got what you needed? Reserve your table.</h2>
+              <h2 className="font-display text-xl font-bold">Got what you needed? Compare Miami boat tours.</h2>
               <Link href="/#tickets" className="btn btn-gold mt-4">
                 Reserve Your Table Now →
               </Link>

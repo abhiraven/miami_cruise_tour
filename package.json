@@ -9,7 +9,11 @@
     "typecheck": "tsc --noEmit",
     "seed": "node scripts/seed.js",
     "reset-admin-password": "node scripts/reset-admin-password.js",
-    "seed:post": "node scripts/seed-post.js"
+    "seed:post": "node scripts/seed-post.js",
+    "refresh": "node scripts/refresh-site.js",
+    "fix-home": "node scripts/fix-home-content.mjs",
+    "fix-blog": "node scripts/fix-blog-posts.mjs",
+    "shorten-blog": "node scripts/shorten-blog-posts.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.9.5",

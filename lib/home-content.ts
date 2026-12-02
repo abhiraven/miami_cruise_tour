@@ -1,5 +1,6 @@
 import { img } from "@/lib/images";
 import { getContent, saveContent } from "@/lib/content-store";
+import { fixHomeContent } from "@/lib/home-fixes.mjs";
 
 export interface HeroFeature {
   icon: string;
@@ -323,7 +324,7 @@ export const DEFAULT_HOME_CONTENT: HomeContent = {
 };
 
 export async function getHomeContent(): Promise<HomeContent> {
-  return getContent("home", DEFAULT_HOME_CONTENT);
+  return fixHomeContent(await getContent("home", DEFAULT_HOME_CONTENT)) as HomeContent;
 }
 
 export async function saveHomeContent(content: HomeContent): Promise<void> {

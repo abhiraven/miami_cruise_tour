@@ -37,3 +37,16 @@ export function contentToHtml(content: string | null | undefined): string {
   if (!content) return "";
   return looksLikeHtml(content) ? content : legacyTextToHtml(content);
 }
+
+// Outbound partner links in editor content: mark as sponsored, open safely.
+export function markAffiliateLinks(html: string | null | undefined): string {
+  return String(html || "").replace(
+    /<a\s+([^>]*?)href=("|')(https?:\/\/[^"']+)\2([^>]*)>/gi,
+    (m: string, pre: string, q: string, href: string, post: string) => {
+      if (/miamicruisetour\.com/i.test(href)) return m;
+      if (/rel=/i.test(pre + post)) return m;
+      const partner = /getyourguide|tiqets|viator|civitatis/i.test(href);
+      return `<a ${pre}href=${q}${href}${q}${post} target="_blank" rel="noopener noreferrer${partner ? " sponsored" : ""}">`;
+    }
+  );
+}

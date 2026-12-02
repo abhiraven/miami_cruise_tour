@@ -1,3 +1,5 @@
+import { buildSocialMeta, pageAlternates, breadcrumbJsonLd, stripHtml } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import type { Metadata } from "next";
 import { getPrivacyContent } from "@/lib/privacy-content";
 
@@ -9,7 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: seo.title,
     description: seo.description,
-    alternates: { canonical: "/privacy-policy" },
+    ...buildSocialMeta({ title: seo.title, description: seo.description, path: "/privacy-policy" }),
+    alternates: pageAlternates("/privacy-policy"),
     robots: seo.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }

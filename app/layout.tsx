@@ -4,7 +4,9 @@ import Script from "next/script";
 import { Outfit } from "next/font/google";
 import SiteChrome from "@/components/SiteChrome";
 import { getSiteChromeContent } from "@/lib/site-chrome-content";
-import { img } from "@/lib/images";
+import ConsentBanner from "@/components/ConsentBanner";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, SITE_NAME, buildSocialMeta, pageAlternates } from "@/lib/seo";
 
 // Outfit is the single font family used everywhere on the site — headings,
 // body copy, nav, buttons, forms, badges, all of it. next/font/google
@@ -19,19 +21,22 @@ const outfit = Outfit({
   display: "swap",
 });
 
+const TITLE = "Miami Boat Tours 2026 | Biscayne Bay Cruises & Yacht Charters";
+const DESCRIPTION =
+  "Compare Miami boat tours: Biscayne Bay sightseeing cruises past Millionaire's Row, sunset cruises and private yacht charters. Check prices and book online.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.miamicruisetour.com"),
-  title: "Miami Cruise & Boat Tour 2026 | Sunset Sailings, Yacht Charters & Sightseeing Cruises",
-  description:
-    "Book a Miami Cruise & Boat Tour — sightseeing cruises past Biscayne Bay's celebrity homes and skyline, live-DJ sunset party cruises, and private yacht charters. Reserve your Miami boat tour online today.",
-  openGraph: {
-    title: "Miami Cruise & Boat Tour 2026 | Sunset Sailings, Yacht Charters & Sightseeing Cruises",
-    description:
-      "Cruise Biscayne Bay aboard a Miami Cruise & Boat Tour — sightseeing, sunset party sailings with a live DJ, and private yacht charters past Miami's skyline and celebrity homes.",
-    type: "website",
-    images: [img("heroMain")],
-  },
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  ...buildSocialMeta({ title: TITLE, description: DESCRIPTION, path: "/" }),
+  alternates: pageAlternates("/"),
 };
+
+const SITE_SCHEMA = [
+  { "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/og-default.jpg`, description: "Independent guide to Miami boat tours and Biscayne Bay cruises. Not a boat operator." },
+  { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: SITE_NAME, inLanguage: "en", publisher: { "@id": `${SITE_URL}/#organization` } },
+];
 
 // The root layout fetches the admin-editable navbar/footer content on every
 // request and threads it down through SiteChrome — which is why every page
@@ -43,7 +48,7 @@ export const metadata: Metadata = {
 // env var configured in every deploy environment.
 // Placeholder until a real Miami Cruise & Boat Tour GA4 property ID is
 // provided -- do not reuse another site's measurement ID here.
-const GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
+const GA_MEASUREMENT_ID: string = ""; // set to the site's real "G-..." ID to enable analytics + consent banner
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // A transient DB hiccup here shouldn't take the whole site down with it —
@@ -61,16 +66,28 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={outfit.variable}>
       <body className="font-sans antialiased">
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}');
-          `}
-        </Script>
+        <JsonLd data={SITE_SCHEMA} />
+        {GA_MEASUREMENT_ID && (
+          <>
+            <Script id="consent-default" strategy="beforeInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+                var c = null; try { c = localStorage.getItem('analytics-consent'); } catch (e) {}
+                window.gtag('consent', 'default', { analytics_storage: c === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+              `}
+            </Script>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
+            <Script id="gtag-init" strategy="afterInteractive">
+              {`
+                window.gtag('js', new Date());
+                window.gtag('config', '${GA_MEASUREMENT_ID}');
+              `}
+            </Script>
+          </>
+        )}
         <SiteChrome chrome={chrome}>{children}</SiteChrome>
+        {GA_MEASUREMENT_ID && <ConsentBanner />}
       </body>
     </html>
   );

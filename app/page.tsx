@@ -1,8 +1,11 @@
+import { buildSocialMeta, pageAlternates, breadcrumbJsonLd, stripHtml } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Icon from "@/components/Icon";
 import FaqAccordion from "@/components/FaqAccordion";
+import AffiliateLink from "@/components/AffiliateLink";
 import { getHomeContent } from "@/lib/home-content";
 import { normalizeExternalUrl } from "@/lib/url";
 import { getPostCoverImage } from "@/lib/images";
@@ -36,8 +39,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: seo.title,
     description: seo.description,
-    alternates: { canonical: "/" },
-    openGraph: { title: seo.title, description: seo.description },
+    ...buildSocialMeta({ title: seo.title, description: seo.description, path: "/" }),
+    alternates: pageAlternates("/"),
     robots: seo.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
@@ -60,8 +63,27 @@ export default async function HomePage() {
     finalCta,
   } = content;
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: (faq?.items || [])
+      .filter((i) => i?.q && i?.a)
+      .map((i) => ({ "@type": "Question", name: stripHtml(i.q), acceptedAnswer: { "@type": "Answer", text: stripHtml(i.a) } })),
+  };
+
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "TouristAttraction",
+          name: "Biscayne Bay",
+          description: "The bay between downtown Miami and Miami Beach, known for skyline views and the waterfront homes of Star Island and Fisher Island.",
+          sameAs: ["https://en.wikipedia.org/wiki/Biscayne_Bay"],
+          address: { "@type": "PostalAddress", addressLocality: "Miami", addressRegion: "FL", addressCountry: "US" },
+        }}
+      />
+      {faqJsonLd.mainEntity.length > 0 && <JsonLd data={faqJsonLd} />}
       {/* HERO */}
       <section className="relative overflow-hidden bg-white">
         {hero.backgroundImage && (
@@ -69,9 +91,10 @@ export default async function HomePage() {
             src={hero.backgroundImage}
             alt=""
             fill
-            sizes="100vw"
-            quality={55}
-            className="object-cover opacity-25"
+            priority
+            sizes="(min-width: 640px) 100vw, 1px"
+            quality={45}
+            className="hidden object-cover opacity-25 sm:block"
             aria-hidden="true"
           />
         )}
@@ -254,14 +277,15 @@ export default async function HomePage() {
                       <span className="text-xs font-normal text-miami-gray">/person</span>
                     </div>
                   </div>
-                  <a
+                  <AffiliateLink
                     href={normalizeExternalUrl(pkg.url || "/contact")}
-                    target={pkg.url && !pkg.url.startsWith("#") && !pkg.url.startsWith("/") ? "_blank" : undefined}
-                    rel={pkg.url && !pkg.url.startsWith("#") && !pkg.url.startsWith("/") ? "noopener noreferrer sponsored" : undefined}
+                    placement="package-card"
+                    product={pkg.id}
                     className="btn btn-gold !px-5 !py-2.5 text-xs"
+                    aria-label={`Book ${pkg.title}`}
                   >
                     Book Now
-                  </a>
+                  </AffiliateLink>
                 </div>
               </div>
             </div>
@@ -287,12 +311,15 @@ export default async function HomePage() {
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-display font-bold text-miami-navy">{c.title}</h3>
                   <p className="mt-2 flex-1 text-sm text-miami-gray">{c.description}</p>
-                  <a
+                  <AffiliateLink
                     href={normalizeExternalUrl(c.url)}
+                    placement="combo-card"
+                    product={c.title}
                     className="btn btn-gold mt-4 w-fit !px-5 !py-2.5 text-xs"
+                    aria-label={`See ${c.title}`}
                   >
-                    Learn More
-                  </a>
+                    See Details
+                  </AffiliateLink>
                 </div>
               </div>
             ))}
@@ -478,7 +505,7 @@ export default async function HomePage() {
                     </div>
                     <h3 className="mt-1 font-display text-base font-bold leading-snug text-miami-navy">{post.title}</h3>
                     <p className="mt-2 line-clamp-3 text-sm text-miami-gray">{post.excerpt}</p>
-                    <span className="mt-3 text-sm font-semibold text-miami-navy">Read More »</span>
+                    <span className="mt-3 text-sm font-semibold text-miami-navy">Read More<span className="sr-only">: {post.title}</span> »</span>
                   </div>
                 </Link>
               ))}
@@ -510,14 +537,14 @@ export default async function HomePage() {
           <span className="eyebrow-dark justify-center">{finalCta.eyebrow}</span>
           <h2 className="mt-3 font-display text-3xl font-bold text-white">{finalCta.title}</h2>
           <p className="mx-auto mt-3.5 max-w-xl text-white/75">{finalCta.subtitle}</p>
-          <a
+          <AffiliateLink
             href={normalizeExternalUrl(packages?.[0]?.url || "/contact")}
-            target={packages?.[0]?.url && !packages[0].url.startsWith("#") && !packages[0].url.startsWith("/") ? "_blank" : undefined}
-            rel={packages?.[0]?.url && !packages[0].url.startsWith("#") && !packages[0].url.startsWith("/") ? "noopener noreferrer sponsored" : undefined}
+            placement="final-cta"
+            product={packages?.[0]?.id}
             className="btn btn-gold mt-7"
           >
             {finalCta.ctaText}
-          </a>
+          </AffiliateLink>
         </div>
       </section>
     </>

@@ -1,3 +1,5 @@
+import { buildSocialMeta, pageAlternates, breadcrumbJsonLd, stripHtml } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Icon from "@/components/Icon";
@@ -11,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: seo.title,
     description: seo.description,
-    alternates: { canonical: "/contact" },
-    openGraph: { title: seo.title, description: seo.description },
+    ...buildSocialMeta({ title: seo.title, description: seo.description, path: "/contact" }),
+    alternates: pageAlternates("/contact"),
     robots: seo.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }

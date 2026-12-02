@@ -38,10 +38,12 @@ export default function MobileBookBar({ chrome }: { chrome: SiteChromeContent })
         </div>
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-semibold text-miami-navy">{bar?.title}</div>
-          <div className="mt-0.5 text-xs text-miami-gray">{bar?.subtitle}</div>
+          <div className="mt-0.5 text-xs text-miami-gray">
+            {/€|2,340|4\.9 ★/.test(bar?.subtitle || "") ? "Compare Miami boat tours and prices" : bar?.subtitle}
+          </div>
         </div>
         <Link href="/#tickets" className="btn btn-gold !px-5 !py-2.5 text-xs">
-          {bar?.ctaLabel || "Book Now"}
+          {bar?.ctaLabel || "Compare Tours"}
         </Link>
       </div>
     </div>

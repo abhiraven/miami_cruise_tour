@@ -18,7 +18,7 @@ const config: Config = {
           ivory: "#E6EEF4", // Light Section Background — subtle secondary sections
           pearl: "#F7F4ED", // Warm Cream Background — main site background
           mist: "#EDE2CC", // Soft gold-tinted border tone
-          gray: "#6B7A8F", // Secondary Blue-Gray — supporting text
+          gray: "#4B5A6E", // Secondary Blue-Gray — supporting text (darkened for WCAG AA)
           onyx: "#1E1E1E", // Dark Text
         },
       },

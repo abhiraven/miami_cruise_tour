@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: { ignoreDuringBuilds: true },
+  compress: true,
+  poweredByHeader: false,
   images: {
     // Local files under /public are optimized automatically with no config
     // needed. These remote patterns cover the two *external* image sources

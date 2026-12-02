@@ -1,3 +1,5 @@
+import { buildSocialMeta, pageAlternates, breadcrumbJsonLd, stripHtml } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -16,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: seo.title,
     description: seo.description,
-    alternates: { canonical: "/blog" },
-    openGraph: { title: seo.title, description: seo.description },
+    ...buildSocialMeta({ title: seo.title, description: seo.description, path: "/blog" }),
+    alternates: pageAlternates("/blog"),
     robots: seo.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
@@ -56,6 +58,7 @@ export default async function BlogPage() {
 
   return (
     <div className="bg-white">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])} />
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:py-14">
         <span className="eyebrow">{hero.eyebrow}</span>
         <h1 className="mt-3.5 font-display text-4xl font-bold text-miami-navy">{hero.title}</h1>
@@ -106,7 +109,7 @@ export default async function BlogPage() {
                     <p className="mt-2 line-clamp-2 text-sm text-miami-gray sm:text-base">{featured.excerpt}</p>
                     <div className="mt-3 text-xs text-miami-gray">{formatDate(featured.created_at)}</div>
                     <span className="mt-3 inline-flex items-center text-sm font-semibold text-miami-navy group-hover:text-miami-gold">
-                      Read More →
+                      Read More<span className="sr-only">: {featured.title}</span> →
                     </span>
                   </div>
                 </Link>

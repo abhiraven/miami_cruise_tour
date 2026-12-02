@@ -12,7 +12,10 @@ export default function Footer({ chrome }: { chrome: SiteChromeContent }) {
             <BrandMark className="h-8 w-8 shrink-0 text-miami-gold" />
             <span className="font-display text-lg font-bold text-white">{footer.about.heading}</span>
           </div>
-          <p className="text-white/60">{footer.about.text}</p>
+          <p className="text-white/80">{footer.about.text}</p>
+          <p className="mt-3 text-xs text-white/75">
+            Independent booking guide: we are not a boat operator. Bookings are handled by our partner GetYourGuide, and we may earn a commission at no extra cost to you.
+          </p>
         </div>
         {footer.columns.map((col) => (
           <div key={col.heading}>
@@ -29,7 +32,7 @@ export default function Footer({ chrome }: { chrome: SiteChromeContent }) {
           </div>
         ))}
       </div>
-      <div className="flex flex-col items-center justify-center gap-2 border-t border-white/10 py-4 text-center text-xs text-white/50 sm:flex-row sm:gap-4">
+      <div className="flex flex-col items-center justify-center gap-2 border-t border-white/10 py-4 text-center text-xs text-white/75 sm:flex-row sm:gap-4">
         <span>
           © {new Date().getFullYear()} {footer.copyright}
         </span>
