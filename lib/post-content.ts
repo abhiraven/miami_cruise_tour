@@ -40,7 +40,9 @@ export function contentToHtml(content: string | null | undefined): string {
 
 // Outbound partner links in editor content: mark as sponsored, open safely.
 export function markAffiliateLinks(html: string | null | undefined): string {
-  return String(html || "").replace(
+  return String(html || "")
+    // Links typed without https:// (e.g. "www.google.com") resolve as /blog/www.google.com and 404.
+    .replace(/href=("|')(www\.[^"']+)\1/gi, "href=$1https://$2$1").replace(
     /<a\s+([^>]*?)href=("|')(https?:\/\/[^"']+)\2([^>]*)>/gi,
     (m: string, pre: string, q: string, href: string, post: string) => {
       if (/miamicruisetour\.com/i.test(href)) return m;
