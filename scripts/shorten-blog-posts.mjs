@@ -17,6 +17,8 @@ import { neon } from "@neondatabase/serverless";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const APPLY = process.argv.includes("--apply");
+// Long cornerstone guides are meant to be long: never shorten them.
+const KEEP_LONG = /(visitor-guide|river-cruise-guide|danube-cruise-guide|boat-tour-guide|dinner-cruise-guide)$/;
 const MIN_WORDS = 1300; // posts shorter than this are left alone
 const envPath = path.join(process.cwd(), ".env.local");
 if (fs.existsSync(envPath)) {
@@ -129,6 +131,7 @@ const posts = await sql`SELECT id, slug, content, seo_title, meta_description FR
 console.log(APPLY ? "== APPLY ==" : "== DRY RUN (nothing written) ==");
 const updates = [];
 for (const p of posts) {
+  if (KEEP_LONG.test(p.slug)) { console.log(`${p.slug}: cornerstone guide (kept long)`); continue; }
   const before = words(p.content);
   const next = { content: p.content, seo_title: p.seo_title, meta_description: p.meta_description };
   const notes = [];
