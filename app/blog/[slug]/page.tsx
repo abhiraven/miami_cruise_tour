@@ -1,3 +1,7 @@
+import { authorSchema, AUTHOR } from "@/lib/author";
+import { addHeadingIds, extractFaq, faqSchema } from "@/lib/post-extras";
+import PostToc from "@/components/PostToc";
+import AuthorBox from "@/components/AuthorBox";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -79,10 +83,11 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
     image: [post.cover_image || getPostCoverImage(post)],
     datePublished: new Date(post.created_at).toISOString(),
     dateModified: new Date(post.updated_at || post.created_at).toISOString(),
-    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    author: authorSchema(),
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/og-default.jpg` } },
   };
-  const bodyHtml = markAffiliateLinks(sanitizePostContent(post.content));
+  const { html: bodyHtml, toc } = addHeadingIds(markAffiliateLinks(sanitizePostContent(post.content)));
+  const faq = extractFaq(bodyHtml);
   const h2s = Array.from(bodyHtml.matchAll(/<h2[\s>]/gi));
   const cut = h2s.length >= 2 ? h2s[1].index ?? -1 : -1;
   const bodyStart = cut > 0 ? bodyHtml.slice(0, cut) : bodyHtml;
@@ -90,7 +95,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
 
   return (
     <div className="bg-white">
-      <JsonLd data={[articleSchema, breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])]} />
+      <JsonLd data={[articleSchema, ...(faq.length >= 2 ? [faqSchema(faq)] : []), breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])]} />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <Link href="/blog" className="text-sm font-semibold text-miami-navy hover:text-miami-gold">
           ← Back to all articles
@@ -114,7 +119,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             </div>
             <h1 className="mt-2 font-display text-3xl font-bold text-miami-navy sm:text-4xl">{post.title}</h1>
             <div className="mt-2 text-sm text-miami-gray">
-              By {SITE_NAME} team · Independent booking guide ·{" "}
+              By {AUTHOR.name} · Independent booking guide ·{" "}
               {new Date(post.created_at).toLocaleDateString("en-US", {
                 year: "numeric",
                 month: "long",
@@ -124,6 +129,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
               : null}
             </div>
 
+            <PostToc items={toc} />
             <div className="prose prose-neutral max-w-none prose-headings:font-display prose-headings:text-miami-navy prose-a:text-miami-navy prose-a:underline prose-strong:text-miami-navy mt-8" dangerouslySetInnerHTML={{ __html: bodyStart }} />
             {bodyRest && <BlogBookCta tours={packages} placement="blog-inline" />}
             {bodyRest && <div className="prose prose-neutral max-w-none prose-headings:font-display prose-headings:text-miami-navy prose-a:text-miami-navy prose-a:underline prose-strong:text-miami-navy" dangerouslySetInnerHTML={{ __html: bodyRest }} />}
@@ -135,6 +141,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                 Reserve Your Table Now →
               </Link>
             </div>
+          <AuthorBox />
           </article>
 
           {relatedPosts.length > 0 && (

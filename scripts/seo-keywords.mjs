@@ -60,7 +60,8 @@ if (rows[0]) {
   console.log("No saved homepage content yet: saving the keyword fields as the homepage content.");
   ops.push(() => sql`INSERT INTO site_content (key, value, updated_at) VALUES ('home', ${JSON.stringify(HOME)}, NOW())`);
 }
-const posts = await sql`SELECT id, slug, seo_title, meta_description FROM posts`;
+// Some sites (e.g. Disneyland Paris) have no blog/posts table.
+const posts = Object.keys(POSTS).length ? await sql`SELECT id, slug, seo_title, meta_description FROM posts` : [];
 backup.posts = posts;
 const bySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
 for (const [slug, m] of Object.entries(POSTS)) {

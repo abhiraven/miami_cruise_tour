@@ -1,0 +1,377 @@
+{
+  "home": {
+    "seo": {
+      "title": "Miami Cruise & Boat Tour 2026 | Sunset Sailings, Yacht Charters & Sightseeing Cruises",
+      "description": "Book a Miami Cruise & Boat Tour — sightseeing cruises past Biscayne Bay's celebrity homes and skyline, live-DJ sunset party cruises, and private yacht charters. Reserve your Miami boat tour online today.",
+      "noIndex": false
+    },
+    "hero": {
+      "badgeText": "INDEPENDENT BOOKING GUIDE",
+      "subBadgeTitle": "SKYLINE, SUNSET & YACHT OPTIONS",
+      "subBadgeSubtitle": "Daily departures from Miami's Marina",
+      "title": "Miami Cruise & Boat Tour — See Miami From the Water",
+      "subtitle": "Cruise across Biscayne Bay past Miami's glittering skyline, Star Island's celebrity mansions, and the open Atlantic aboard a Miami cruise & boat tour built for sightseeing, sunset views, and time on the water — with sightseeing, sunset party, and private yacht options for every kind of day on the bay.",
+      "features": [
+        {
+          "icon": "anchor",
+          "title": "Biscayne Bay Sightseeing",
+          "body": "Skyline & celebrity homes"
+        },
+        {
+          "icon": "music",
+          "title": "Drinks on Board",
+          "body": "Cash bar or drinks to buy on most cruises"
+        },
+        {
+          "icon": "sunset",
+          "title": "Golden-Hour Views",
+          "body": "Miami's skyline at sunset"
+        },
+        {
+          "icon": "shield",
+          "title": "Free Cancellation",
+          "body": "Up to 24 hours before departure"
+        }
+      ],
+      "primaryCtaText": "Book Your  Tour",
+      "secondaryCtaText": "See Departure Times",
+      "ratingValue": "4.5",
+      "ratingText": "Ratings come from our booking partner's verified reviews",
+      "priceBadgeLabel": "From",
+      "priceBadgeValue": "$15",
+      "priceBadgeUnit": "per person",
+      "backgroundImage": "https://tbevojs676fz2oyw.public.blob.vercel-storage.com/site/1790151903711-ovplg0.png",
+      "backgroundImageAlt": "The Miami Cruise & Boat Tour: Miami's skyline, Biscayne Bay, and guests on deck during a sunset sailing",
+      "collage": [
+        {
+          "image": "https://images.unsplash.com/photo-1722937293268-62237f5e5435?w=1200&q=75&auto=format&fit=crop",
+          "imageAlt": "Aerial view of the Miami harbor where our boats depart"
+        },
+        {
+          "image": "https://tbevojs676fz2oyw.public.blob.vercel-storage.com/site/1790151910114-wjoskc.jpeg",
+          "imageAlt": "Guests relaxing on deck during the Miami Cruise & Boat Tour"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1666965387106-c14338edfd4c?w=1200&q=75&auto=format&fit=crop",
+          "imageAlt": "A marina dock lined with boats in Miami"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1611958710220-9e746bb386c5?w=1200&q=75&auto=format&fit=crop",
+          "imageAlt": "Miami's skyline seen from the water, across Biscayne Bay"
+        }
+      ]
+    },
+    "trustBar": {
+      "items": [
+        {
+          "icon": "shield",
+          "title": "Free Cancellation",
+          "body": "Up to 24 hours before departure"
+        },
+        {
+          "icon": "anchor",
+          "title": "Licensed Captains",
+          "body": "Every listed cruise has a professional captain and crew"
+        },
+        {
+          "icon": "music",
+          "title": "Sunset Cruises",
+          "body": "75-minute sailings timed for sunset"
+        },
+        {
+          "icon": "check-circle",
+          "title": "Compare Before You Book",
+          "body": "See what each cruise includes"
+        }
+      ]
+    },
+    "packagesSection": {
+      "eyebrow": "TODAY'S DEPARTURES",
+      "title": "Book Your Miami Cruise & Boat Tour",
+      "subtitle": "Choose the package that fits your day on the water — every option sails Biscayne Bay past Miami's skyline and celebrity homes."
+    },
+    "packages": [
+      {
+        "id": "miami-sightseeing-boat-tour",
+        "title": "Miami: Biscayne Bay Millionaires' Homes Sightseeing Cruise",
+        "description": "Soak up the Miami sunshine and enjoy views of the city skyline on a Biscayne Bay boat tour of celebrity homes.",
+        "image": "https://tbevojs676fz2oyw.public.blob.vercel-storage.com/packages/1790151518442-lhapk7.png",
+        "imageAlt": "Miami sightseeing cruise boat on Biscayne Bay at sunset with the downtown skyline.",
+        "features": [
+          "Biscayne Bay sightseeing cruise",
+          "Live guide",
+          "Bilingual commentary"
+        ],
+        "rating": "4.5",
+        "reviews": "9699",
+        "price": "$20",
+        "duration": "1.5 hours",
+        "badge": "Most Popular",
+        "url": "https://www.getyourguide.com/miami-l176/miami-biscayne-bay-millionaire-s-homes-sightseeing-cruise-t643959/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-miamicruise"
+      },
+      {
+        "id": "miami-sunset-party-cruise",
+        "title": "Miami Biscayne Bay: Sunset Boat Cruise & Millionaire Homes",
+        "description": "A 75-minute cruise around Biscayne Bay at sunset, past the skyline and the waterfront homes of Millionaire's Row.",
+        "image": "https://tbevojs676fz2oyw.public.blob.vercel-storage.com/packages/1790151698749-5dwofp.png",
+        "imageAlt": "Guests enjoying drinks on a Miami sunset boat cruise with the skyline behind them.",
+        "features": [
+          "75-minute sunset sightseeing cruise",
+          "Professional captain and crew",
+          "Commentary in English and Spanish",
+          "Departs from Bayside Marketplace"
+        ],
+        "rating": "3.7",
+        "reviews": "747",
+        "price": "$18",
+        "duration": "75 minutes",
+        "badge": "",
+        "highlighted": true,
+        "url": "https://www.getyourguide.com/miami-l176/miami-biscayne-bay-sunset-boat-cruise-millionaire-homes-t476714/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-miamicruise"
+      },
+      {
+        "id": "private-yacht-charter-experience",
+        "title": "Miami Skyline Cruise of Millionaire Homes",
+        "description": "A shared 75-minute sightseeing cruise past Miami's skyline and the waterfront homes on Biscayne Bay, with a cash bar on board.",
+        "image": "https://tbevojs676fz2oyw.public.blob.vercel-storage.com/packages/1790151866745-y6tnrq.jpeg",
+        "imageAlt": "Miami skyline and waterfront luxury homes seen from a Biscayne Bay sightseeing cruise.",
+        "features": [
+          "75-minute Biscayne Bay cruise",
+          "Skyline and Millionaire's Row views",
+          "Host in English and Spanish",
+          "Cash bar on board; departs from Bayside Marketplace"
+        ],
+        "rating": "3.9",
+        "reviews": "682",
+        "price": "$15",
+        "duration": "75 minutes",
+        "badge": "",
+        "url": "https://www.getyourguide.com/miami-l176/miami-skyline-cruise-of-millionaire-homes-on-biscayne-bay-t495276/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-miamicruise"
+      }
+    ],
+    "combosSection": {
+      "eyebrow": "COMPLETE YOUR DAY",
+      "title": "Pair Your Boat Tour With More of Miami",
+      "items": [
+        {
+          "title": "Skyline Cruise: Celebrity Homes & Biscayne Bay",
+          "image": "https://images.unsplash.com/photo-1611958710220-9e746bb386c5?w=1200&q=75&auto=format&fit=crop",
+          "description": "An 80-minute cruise on a two-level boat with an open upper deck, live bilingual commentary, music and a restroom on board. Food and drinks are available to buy.",
+          "url": "https://www.getyourguide.com/miami-l176/miami-skyline-sightseeing-cruise-millionaire-houses-t440094/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-miamicruise"
+        },
+        {
+          "title": "Miami: Biscayne Bay Ultimate Boat Tour with Kayak Experience",
+          "image": "https://images.unsplash.com/photo-1666965387106-c14338edfd4c?w=1200&q=75&auto=format&fit=crop",
+          "description": "A 4.5-hour Biscayne Bay boat tour from Venetian Marina, with a guided kayak through the mangroves and stops at Bird Island and Raccoon Island.",
+          "url": "https://www.getyourguide.com/miami-l176/miami-biscayne-bay-ultimate-boat-tour-with-kayak-experience-t1043052/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-miamicruise"
+        },
+        {
+          "title": "Miami: 37ft Private Yacht Cruise with Champagne",
+          "image": "https://images.unsplash.com/photo-1620460944073-38ce944c9283?w=1200&q=75&auto=format&fit=crop",
+          "description": "Your own 37ft yacht with a licensed captain for 2 to 5 hours, with champagne, a sound system and an onboard bathroom. Departs west of downtown Miami.",
+          "url": "https://www.getyourguide.com/miami-l176/miami-private-yacht-cruise-with-captain-and-soft-drinks-t1123703/?partner_id=6WVF80I&utm_medium=online_publisher&cmp=vacayin-miamicruise"
+        }
+      ]
+    },
+    "priceBreakdown": {
+      "eyebrow": "WHAT'S INCLUDED",
+      "title": "Miami Cruise & Boat Tour — Price Breakdown",
+      "items": [
+        {
+          "icon": "anchor",
+          "title": "Licensed Captains",
+          "body": "Every listed cruise sails with a professional captain and crew."
+        },
+        {
+          "icon": "music",
+          "title": "Drinks on Board",
+          "body": "Most cruises have a cash bar or drinks to buy; the private yacht includes champagne."
+        },
+        {
+          "icon": "landmark",
+          "title": "Skyline & Celebrity Home Views",
+          "body": "Sail past downtown Miami's skyline, Star Island, and the waterfront mansions lining Biscayne Bay."
+        },
+        {
+          "icon": "sunset",
+          "title": "Golden-Hour Departure Times",
+          "body": "Sunset sailings are timed so the skyline turns gold right as your cruise reaches open water."
+        }
+      ]
+    },
+    "benefits": {
+      "eyebrow": "THE ON-THE-WATER EXPERIENCE",
+      "title": "Why Book a Miami Boat Tour",
+      "backgroundImage": "https://images.unsplash.com/photo-1643067938575-1ead33f78e38?w=1200&q=75&auto=format&fit=crop",
+      "backgroundImageAlt": "",
+      "items": [
+        {
+          "icon": "sparkles",
+          "title": "Miami's Best Skyline View",
+          "body": "There's no better way to see Miami's skyline, Star Island, and Biscayne Bay than from the water — no daytime walking tour compares."
+        },
+        {
+          "icon": "music",
+          "title": "Relaxed Time on the Water",
+          "body": "Sunset and skyline cruises are an easy way to see Miami from the bay, with drinks available on most boats."
+        },
+        {
+          "icon": "moon",
+          "title": "Golden-Hour Photography",
+          "body": "Sunset departures are timed so you catch Miami's skyline lit up in gold and pink from the open water."
+        }
+      ]
+    },
+    "highlights": {
+      "eyebrow": "WHAT'S INCLUDED",
+      "title": "Highlights of the Miami Cruise & Boat Tour",
+      "items": [
+        {
+          "icon": "landmark",
+          "title": "Biscayne Bay Sightseeing",
+          "body": "Sail past downtown Miami's skyline, Star Island, and celebrity waterfront homes."
+        },
+        {
+          "icon": "music",
+          "title": "Drinks on Board",
+          "body": "Drinks are available to buy on most cruises; check each listing."
+        },
+        {
+          "icon": "sunset",
+          "title": "Sunset Departures",
+          "body": "Timed sailings so you catch the skyline turning gold at golden hour."
+        },
+        {
+          "icon": "anchor",
+          "title": "Professional Crew",
+          "body": "Every listed cruise sails with a professional captain and crew."
+        }
+      ],
+      "footnote": "Route and drinks package may vary seasonally and by weather conditions."
+    },
+    "schedule": {
+      "eyebrow": "WHEN TO SAIL",
+      "title": "The Best Way to See Miami From the Water",
+      "body": "Boarding begins about 30 minutes before departure at the marina, so you have time to settle in before the boat leaves the dock. Sunset cruises are timed to reach open water right as the sky begins to turn gold, so the Miami skyline, Star Island, and the bay stay lit up for the whole sailing — the view that makes a Miami boat tour worth it.",
+      "tableTitle": "Cruise Lengths",
+      "rows": [
+        {
+          "label": "Millionaires' Homes sightseeing cruise",
+          "value": "About 1.5 hours"
+        },
+        {
+          "label": "Sunset cruise",
+          "value": "About 75 minutes"
+        },
+        {
+          "label": "Skyline cruise",
+          "value": "About 75 minutes"
+        },
+        {
+          "label": "Boarding",
+          "value": "Check in at Bayside Marketplace before departure"
+        }
+      ],
+      "note": "Departure times change through the day and by season. Your exact time is on your booking confirmation."
+    },
+    "location": {
+      "eyebrow": "MEETING POINT",
+      "title": "Where to Board Your Miami Cruise & Boat Tour",
+      "address": "Bayside Marketplace, 401 Biscayne Blvd, Miami, FL 33132 (the three featured cruises)",
+      "boardingTime": "Arrive before your departure time to check in",
+      "metro": "Metromover: Bayfront Park or College/Bayside station",
+      "image": "https://images.unsplash.com/photo-1722937293268-62237f5e5435?w=1200&q=75&auto=format&fit=crop",
+      "imageAlt": "The Miami harbor near our departure marina"
+    },
+    "nearby": {
+      "eyebrow": "MORE OF MIAMI",
+      "title": "More Ways to Experience Miami",
+      "items": [
+        {
+          "title": "Everglades Airboat Tour",
+          "body": "An adrenaline-filled airboat ride through the Everglades, about an hour from downtown Miami.",
+          "image": "https://images.unsplash.com/photo-1620460944073-38ce944c9283?w=1200&q=75&auto=format&fit=crop"
+        },
+        {
+          "title": "South Beach Art Deco Walking Tour",
+          "body": "Explore the pastel-colored Art Deco architecture along Ocean Drive on foot.",
+          "image": "https://images.unsplash.com/photo-1611958710220-9e746bb386c5?w=1200&q=75&auto=format&fit=crop"
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "GOOD TO KNOW",
+      "title": "Miami Cruise & Boat Tour — FAQ",
+      "items": [
+        {
+          "q": "What is included in a Miami boat tour?",
+          "a": "The featured cruises include a sightseeing cruise on Biscayne Bay with a professional captain and crew and commentary in English and Spanish. Food and drinks are usually available to buy on board. Check each cruise for its exact inclusions."
+        },
+        {
+          "q": "How long is a Miami boat tour?",
+          "a": "The Millionaires' Homes sightseeing cruise lasts about 1.5 hours. The sunset cruise and the skyline cruise last about 75 minutes."
+        },
+        {
+          "q": "Where do the cruises depart from?",
+          "a": "The featured cruises depart from Bayside Marketplace, 401 Biscayne Blvd, in downtown Miami. Your booking confirmation shows the exact meeting point."
+        },
+        {
+          "q": "Is there a sunset cruise?",
+          "a": "Yes. The Biscayne Bay sunset cruise lasts about 75 minutes and passes the skyline and Millionaire's Row as the sun goes down."
+        },
+        {
+          "q": "Can I book a private yacht?",
+          "a": "Yes. A private 37ft yacht with a captain and champagne can be booked for 2 to 5 hours; see the private yacht option further down the page."
+        },
+        {
+          "q": "Can I cancel my booking?",
+          "a": "Most cruises sold through our booking partner allow free cancellation up to 24 hours before departure. The exact terms are shown at checkout before you pay."
+        },
+        {
+          "q": "What should I bring?",
+          "a": "Sunglasses, sunscreen and a light layer for the breeze on the water. Bring ID if you plan to buy alcoholic drinks."
+        }
+      ]
+    },
+    "finalCta": {
+      "eyebrow": "PLAN YOUR TRIP",
+      "title": "Your Spot on the Water Is Waiting",
+      "subtitle": "Compare today's Miami boat tours, check live availability with our booking partner, and see the skyline from the bay.",
+      "ctaText": "Reserve Your Miami Cruise & Boat Tour",
+      "backgroundImage": "https://images.unsplash.com/photo-1586234221629-d391ac1db4db?w=1200&q=75&auto=format&fit=crop",
+      "backgroundImageAlt": ""
+    }
+  },
+  "posts": [
+    {
+      "id": 9,
+      "slug": "miami-speedboat-tour-vs-sightseeing-cruise",
+      "seo_title": "Miami Speedboat Tour vs Sightseeing Cruise",
+      "meta_description": "Torn between a Miami speedboat tour and a Biscayne Bay sightseeing cruise? Compare speed, comfort, sights and who each suits before you book."
+    },
+    {
+      "id": 7,
+      "slug": "one-day-in-miami-itinerary",
+      "seo_title": "One Day in Miami: The Perfect Itinerary",
+      "meta_description": "Make the most of one day in Miami with this easy itinerary: Art Deco South Beach, Little Havana, Wynwood Walls, Vizcaya and a sunset on Biscayne Bay."
+    },
+    {
+      "id": 5,
+      "slug": "is-a-miami-boat-tour-worth-it",
+      "seo_title": "Is a Miami Boat Tour Worth It? Honest Pros & Cons",
+      "meta_description": "Is a Miami boat tour worth it? See what you get on a Biscayne Bay cruise, the pros and cons, who it suits best and how to choose the right tour."
+    },
+    {
+      "id": 3,
+      "slug": "miami-boat-tour-tickets-booking-guide",
+      "seo_title": "Miami Boat Tour Tickets: Booking, Boarding & Sights",
+      "meta_description": "Buying Miami boat tour tickets? Compare Biscayne Bay cruise types, learn how check-in and boarding work, and see what to expect on the water."
+    },
+    {
+      "id": 2,
+      "slug": "best-time-to-book-miami-sunset-cruise",
+      "seo_title": "Best Time for a Miami Sunset Cruise (Times & Tips)",
+      "meta_description": "When to book a Miami sunset cruise: sunset times through the year, the best months, how far ahead to book, and what the 75-minute Biscayne Bay cruise includes."
+    }
+  ]
+}
